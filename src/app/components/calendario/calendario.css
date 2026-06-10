@@ -1,0 +1,316 @@
+
+.cuadrado {
+    width: 500px;
+    height: 300px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-35%, -80%);
+    padding: 20px;
+    text-align: center;
+    z-index: 1000;
+}
+
+.btn-cerrar {
+    float: right;
+    background: #d1ad6a;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.calendar {
+    background-color: #f0d692;
+    border-radius: 24px;
+    padding: 24px;
+    max-width: 450px;
+    width: 100%;
+    margin: 20px auto;
+    box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.3);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header del calendario */
+.calendar-header {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* Selector de año */
+.year-picker {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 16px;
+    border-radius: 40px;
+}
+
+.year-picker button {
+    background: white;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    color: #667eea;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.year-picker button:hover {
+    transform: scale(1.1);
+    background: #667eea;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.year-picker span {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    min-width: 80px;
+    text-align: center;
+}
+
+/* Selector de mes */
+.month-picker {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 20px;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.month-picker span {
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.month-picker:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Grid de días */
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Días vacíos */
+.empty-day {
+    aspect-ratio: 1;
+}
+
+/* Días del calendario */
+.calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    background: #f8f9fa;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    font-weight: 600;
+}
+
+.calendar-day:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Día actual */
+.calendar-day.curr-date {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    position: relative;
+}
+
+.calendar-day.curr-date::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 14px;
+    z-index: -1;
+    opacity: 0.5;
+}
+
+/* Días de fin de semana (opcional, puedes agregar lógica en TS) */
+.calendar-day.weekend {
+    color: #e74c3c;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .calendar {
+        padding: 16px;
+        margin: 10px;
+    }
+    
+    .calendar-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .calendar-days {
+        gap: 4px;
+        padding: 12px;
+    }
+    
+    .calendar-day {
+        font-size: 12px;
+    }
+    
+    .year-picker span {
+        font-size: 16px;
+        min-width: 60px;
+    }
+    
+    .month-picker span {
+        font-size: 14px;
+    }
+}
+
+/* Animación de entrada */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.calendar-days {
+    animation: fadeInUp 0.5s ease;
+}
+
+/* Días con eventos (opcional, para futuras features) */
+.calendar-day.has-event {
+    position: relative;
+}
+
+.calendar-day.has-event::after {
+    content: '●';
+    position: absolute;
+    bottom: 2px;
+    font-size: 8px;
+    color: #667eea;
+}
+
+.calendar-day.has-event.curr-date::after {
+    color: white;
+}
+
+
+/* Selector de meses desplegable */
+.month-selector {
+    position: relative;
+    display: inline-block;
+}
+
+.month-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    min-width: 250px;
+    animation: fadeInUp 0.3s ease;
+}
+
+.month-option {
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+}
+
+.month-option:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* calendario.component.css - Agrega esto */
+
+/* Contenedor de los días de la semana */
+.weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+    padding: 0 20px;
+}
+
+/* Cada día de la semana */
+.weekday {
+    text-align: center;
+    padding: 10px 5px;
+    font-weight: 700;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(5px);
+}
+
+/* Versión responsive */
+@media (max-width: 480px) {
+    .weekdays {
+        gap: 4px;
+        padding: 0 12px;
+    }
+    
+    .weekday {
+        font-size: 11px;
+        padding: 6px 3px;
+    }
+}

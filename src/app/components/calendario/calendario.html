@@ -1,0 +1,55 @@
+<div class="cuadrado" *ngIf="visible">
+<button class="btn-cerrar" (click)="cerrarCalendario()">✖</button>
+<div class="calendar">
+    <div class="calendar-header">
+        <div class="year-picker">
+            <button (click)="previousYear()">←</button>
+            <span>{{ currentYear() }}</span>
+            <button (click)="nextYear()">→</button>
+        </div>
+        
+        <div class="month-selector">
+            <div class="month-picker" (click)="showMonthSelector = !showMonthSelector">
+                <span>{{ month_names[currentMonth()] }}</span>
+            </div>
+            
+            @if (showMonthSelector) {
+                <div class="month-dropdown">
+                    @for (month of month_names; track $index) {
+                        <div class="month-option" 
+                             (click)="selectMonth($index); showMonthSelector = false">
+                            {{ month }}
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+    
+    <!-- DÍAS DE LA SEMANA -->
+    <div class="weekdays">
+        <div class="weekday">Lun</div>
+        <div class="weekday">Mar</div>
+        <div class="weekday">Mié</div>
+        <div class="weekday">Jue</div>
+        <div class="weekday">Vie</div>
+        <div class="weekday">Sáb</div>
+        <div class="weekday">Dom</div>
+    </div>
+    
+    <!-- DÍAS DEL MES -->
+    <div class="calendar-days">
+        @for (day of daysInMonth; track $index) {
+            @if (day === 0) {
+                <div class="empty-day"></div>
+            } @else {
+                <div class="calendar-day" [class.curr-date]="isToday(day)">
+                    {{ day }}
+                </div>
+            }
+        }
+    </div>
+</div>
+
+</div>
+

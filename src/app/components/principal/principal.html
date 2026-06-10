@@ -1,0 +1,68 @@
+<div class="contenido">
+
+    <h1>Bienvenido</h1>
+    <h2>Es bueno verte de nuevo </h2>
+    <!-- Botón que muestra el cuadrado -->
+    <button (click)="abrirCuadrado()" class="btn-abrir">
+        🟩 Mostrar Cuadrado
+    </button>
+
+    <!-- El componente cuadrado (solo se ve si mostrarCuadrado es true) -->
+    <app-cuadrado [visible]="mostrarCuadrado" (cerrar)="cerrarCuadrado()">
+    </app-cuadrado>
+
+
+</div>
+
+<div class="sidebar">
+    <h2 class="titular-barra">Nombre</h2>
+    <h3 class="titulo-barra">Opciones</h3>
+    <div class="item">
+        
+        <div class="opciones">
+            <a (click)="abrirCalendario()" class="btn-abrir">
+                Calendario
+            </a>    
+            <app-calendario [visible]="mostrarCalendario" (cerrar)="cerrarCalendario()"></app-calendario>
+        </div>
+
+    </div>
+
+    <div class="item">
+        <a (click)="abrirLista()" class="btn-abrir">
+            Registro de tareas
+        </a>    
+        <app-lista-tareas [visible]="mostrarLista" (cerrar)="cerrarLista()"></app-lista-tareas>
+        
+    </div>
+
+    <div class="item">
+        
+        <span>Horario</span>
+    </div>
+
+    <div class="item">
+        
+        <span>Asistente</span>
+    </div>
+
+    <div class="item">
+        
+        <span>Diario</span>
+    </div>
+
+    <h3 class="titulo-barra">Opciones</h3>
+
+    <div class="item">
+        
+        <span>Rendimiento</span>
+    </div>
+
+    <div class="item">
+        
+        <div class="opciones">
+            <a routerLink="/presentacion">Cerrar Sesion</a>
+        </div>
+    </div>
+
+</div>
